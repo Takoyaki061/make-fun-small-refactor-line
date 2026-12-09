@@ -11,6 +11,12 @@ import sys
 
 LINE = "refactor: minor tidy-up, +12,431/-12,428 across 214 files, zero behavior change (probably)"
 
+# The gate requires UTF-8 text of 1 to 140 characters, not only whitespace,
+# on a single line. Fail loudly instead of writing an invalid entry.
+assert 1 <= len(LINE) <= 140, "entry line must be 1-140 characters"
+assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+assert LINE.strip(), "entry must not be only whitespace"
+
 
 def main():
     out_dir = "/output"
